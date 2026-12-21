@@ -31,8 +31,8 @@ function Toast({ message, onDone }: ToastProps) {
 
   return (
     <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 animate-[fadeSlideUp_0.25s_ease-out]">
-      <div className="flex items-start gap-2 bg-[#181614] border border-[#2e2c28] text-text-secondary text-xs rounded-[8px] px-3 py-2 shadow-xl max-w-xs">
-        <span className="mt-0.5 text-[#E5534B] shrink-0">⚠</span>
+      <div className="flex items-start gap-2 bg-raised border border-[#2e2c28] text-tsecondary text-xs rounded-lg px-3 py-2 shadow-xl max-w-xs">
+        <span className="mt-0.5 text-danger shrink-0">⚠</span>
         <span>Failed to launch: <span className="font-medium text-[#d4d1ca]">{message}</span></span>
       </div>
     </div>
@@ -56,22 +56,22 @@ function PresetCard({ preset, loading, onClick, accentColor }: CardProps) {
       role="button"
       onClick={onClick}
       className={
-        "group relative flex items-center gap-[10px] w-full cursor-pointer " +
-        "rounded-[9px] bg-[#181614] border-[0.5px] border-[#252320] px-[12px] py-[10px] " +
-        "overflow-hidden transition-all duration-150 ease-out " +
-        "hover:bg-[#1e1c1a] hover:border-[#383430] " +
+        "group relative flex items-center gap-3 w-full cursor-pointer " +
+        "rounded-[9px] bg-raised border-[0.5px] border-border px-3 py-3 " +
+        "overflow-hidden transition-all duration-650 ease-out " +
+        " hover:border-[#383430]" +
         (loading ? "opacity-50 pointer-events-none" : "")
       }
     >
       {/* Accent strip on hover */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-[2px] opacity-0 group-hover:opacity-100 transition-opacity"
+        className="absolute left-0 top-0 bottom-0 w-[3px] group-hover:translate-x-0 transition-all duration-300 -translate-x-3"
         style={{ backgroundColor: accentColor }}
       />
 
       {/* 7x7 circle */}
       <div
-        className="shrink-0 rounded-full w-[7px] h-[7px]"
+        className="shrink-0 rounded-full w-2 h-2"
         style={{
           backgroundColor: accentColor,
           boxShadow: `0 0 6px ${accentColor}66` // 40% opacity hex is 66
@@ -79,14 +79,14 @@ function PresetCard({ preset, loading, onClick, accentColor }: CardProps) {
       />
 
       {/* Name */}
-      <span className="text-[13px] font-medium text-[#d0cdc6] truncate">
-        {preset.name}
+      <span className="text-[13px] font-medium text-tprimary truncate">
+        {preset.name} 
       </span>
 
       <div className="flex-1" />
 
       {/* Count */}
-      <span className="text-[11px] text-[#3e3c39] whitespace-nowrap">
+      <span className="text-[11px] text-tmuted whitespace-nowrap">
         {itemCount} {itemCount === 1 ? 'item' : 'items'}
       </span>
 
@@ -134,9 +134,17 @@ export default function Boot() {
 
     const setupListener = async () => {
       const win = await getCurrentWindow();
-      unlisten = await win.listen("tauri://window-shown", () => {
+      const unlistenShown = await win.listen("tauri://window-shown", () => {
         loadPresets();
       });
+
+      const unlistenRefresh = await win.listen("boot-refresh", () => {
+        loadPresets();
+      });
+      unlisten = () => {
+        unlistenShown();
+        unlistenRefresh();
+      }
     };
 
     setupListener();
@@ -219,14 +227,14 @@ export default function Boot() {
 
   const hour = new Date().getHours();
   let greeting = "Good evening";
-  if (hour < 12) greeting = "Good morning";
-  else if (hour < 18) greeting = "Good afternoon";
+  if (hour < 12 && 3 < hour) greeting = "Good morning";
+  else if (hour < 18 && 12 < hour) greeting = "Good afternoon";
 
   return (
     <div
       ref={containerRef}
       data-tauri-drag-region
-      className="relative flex flex-col w-[360px] bg-[#0f0e0d] border-[0.5px] border-[#2e2c28] rounded-[14px] p-[26px_22px_16px] gap-4 font-sans select-none opacity-0 animate-[fadeUp_0.18s_ease_forwards]"
+      className="relative flex flex-col w-full bg-surface rounded-lg p-[26px_22px_16px] gap-4 select-none opacity-0 animate-[fadeUp_0.18s_ease_forwards]"
     >
       {/* Header row */}
       <div data-tauri-drag-region className="flex items-center gap-[10px]">
@@ -234,23 +242,22 @@ export default function Boot() {
           <SeturLogo />
         </div>
         <div className="flex flex-col">
-          <span className="text-[13px] font-medium text-[#d4d1ca] leading-tight">Setur</span>
-          <span className="text-[11px] text-[#52504c]">{greeting}</span>
+          <span className="text-[13px] font-medium text-tpurp leading-tight">setur</span>
         </div>
       </div>
 
       {/* Divider */}
-      <div className="w-full border-t-[0.5px] border-[#222120]" />
+      <div className="w-full border-t-[0.5px] border-raised" />
 
       {/* List area */}
       <div className="flex flex-col">
-        <p className="text-[12px] text-[#6a6763] mb-[10px]">What are you working on today?</p>
+        <p className="text-[12px] text-tpurp mb-[10px] font-medium">{greeting}, what are you working on today?</p>
 
         {status === "loading" && (
-          <div className="py-4 text-center text-[12px] text-[#52504c]">Loading...</div>
+          <div className="py-4 text-center text-[12px] text-text-muted">Loading...</div>
         )}
         {status === "error" && (
-          <div className="py-4 text-center text-[12px] text-[#E5534B]">Failed to load presets</div>
+          <div className="py-4 text-center text-[12px] text-danger">Failed to load presets</div>
         )}
         {status === "ready" && (
           <div className="flex flex-col gap-2">
@@ -264,8 +271,8 @@ export default function Boot() {
               />
             ))}
             {presets.length === 0 && (
-              <div className="py-4 text-center text-[12px] text-[#52504c]">
-                No presets found. <span className="cursor-pointer text-[#4aad6a] hover:underline" onClick={openMain}>Create one</span>
+              <div className="py-4 text-center text-[12px] text-tsecondary">
+                No presets found. <span className="cursor-pointer text-accent-green hover:underline" onClick={openMain}>Create one</span>
               </div>
             )}
           </div>
@@ -276,7 +283,10 @@ export default function Boot() {
       <div className="flex items-center justify-between mt-1">
         <button
           onClick={selfHide}
-          className="text-[12px] text-[#3a3835] hover:text-[#6a6763] transition-[color] duration-100 bg-transparent border-none p-0 cursor-pointer outline-none shrink-0"
+          className={
+              "text-[12px] text-tsecondary transition-[background-color,border-color,color] duration-500 ease-out" + 
+              " bg- border-[0.5px] border-black rounded-lg px-2 py-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed outline-none shrink-0 translate-0.5 " +
+              "shadow-[1px_1px_#000] active:translate-0.75 active:shadow-[0_0_#000] active:bg-black/10 active:outline-none"}
         >
           Skip for now
         </button>
@@ -284,7 +294,10 @@ export default function Boot() {
         <div className="flex items-center gap-1.5">
           <button
             onClick={openMain}
-            className="flex items-center gap-[5px] text-[12px] text-[#4a4845] px-[8px] py-[5px] border-[0.5px] border-[#222120] rounded-[6px] bg-[#111010] hover:border-[#3a3835] hover:text-[#7a7673] transition-[background-color,border-color,color] duration-100 cursor-pointer outline-none shrink-0"
+            className={"flex items-center gap-1 text-[12px] text-tsecondary rounded-lg px-2 py-1.5 "+
+              "border-[0.5px] border-black bg-yellow-700 "+ 
+              "shadow-[3px_3px_#000] active:translate-0.75 active:shadow-[0_0_#000] active:outline-none " +
+              "transition-[background-color,border-color,color] duration-500 ease-out cursor-pointer outline-none shrink-0"}
           >
             <svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor" />
@@ -298,7 +311,10 @@ export default function Boot() {
           <button
             onClick={() => presets.length > 0 && handleLaunch(presets[0])}
             disabled={presets.length === 0 || status !== "ready"}
-            className="text-[12px] text-[#52504c] hover:border-[#3a3835] hover:text-[#d4d1ca] transition-[background-color,border-color,color] duration-100 bg-[#161412] border-[0.5px] border-[#272522] rounded-[6px] px-[9px] py-[6px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed outline-none shrink-0"
+            className={
+              "text-[12px] text-tsecondary transition-[background-color,border-color,color] duration-500 ease-out" + 
+              " bg- border-[0.5px] border-black rounded-lg px-2 py-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed outline-none shrink-0 " +
+              "shadow-[3px_3px_#000] active:translate-0.75 active:shadow-[0_0_#000] active:bg-black/10 active:outline-none"}
           >
             ↺ Same as yesterday
           </button>

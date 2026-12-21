@@ -119,7 +119,7 @@ That's it. You're done.
 |-------|-----------|-------|
 | **Desktop** | [Tauri v2](https://tauri.app/) | Lightweight cross-platform framework |
 | **Backend** | Rust | Type-safe, fast, memory-efficient |
-| **Frontend** | React 18 + TypeScript | Component-driven UI |
+| **Frontend** | React 19 + TypeScript | Component-driven UI |
 | **Styling** | Tailwind CSS | Utility-first design |
 | **Build** | Vite | Lightning-fast bundling |
 | **Rendering** | Windows WebView2 | Native Windows integration |
@@ -166,7 +166,7 @@ setur/
 6. Window closes
 
 **Preset Management Flow:**
-1. User opens tray menu → "Manage Presets"
+1. User opens tray menu → "Manage Setur"
 2. Tauri creates "manager" window (full UI)
 3. React renders `PresetBuilder`
 4. On preset name entry, frontend calls Claude/Gemini API
@@ -184,21 +184,19 @@ Presets are stored in `AppData\Roaming\com.reyansh.setur\presets.json`:
 
 ```json
 {
-  "presets": [
-    {
-      "id": "dev-morning",
-      "name": "Dev Morning",
-      "apps": [
-        "C:\\Program Files\\Microsoft VS Code\\Code.exe",
-        "C:\\Program Files\\Git\\git-bash.exe"
-      ],
-      "urls": [
-        "https://github.com/dashboard",
-        "https://mail.google.com"
-      ],
-      "createdAt": "2025-03-31T10:00:00Z"
-    }
-  ]
+  {
+    "id": "dev-morning",
+    "name": "Dev Morning",
+    "color": "#c4883a",
+    "apps": [
+      "C:\\Program Files\\Microsoft VS Code\\Code.exe",
+      "C:\\Program Files\\Git\\git-bash.exe"
+    ],
+    "urls": [
+      "https://github.com/dashboard",
+      "https://mail.google.com"
+    ],
+  }
 }
 ```
 
@@ -224,7 +222,7 @@ Disable autostart from the tray menu if needed.
 
 ```bash
 # Clone the repo
-git clone https://github.com/yourusername/setur.git
+git clone https://github.com/Reyansh-Aggarwal/setur.git
 cd setur
 
 # Install Node dependencies

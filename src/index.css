@@ -1,33 +1,48 @@
 @import "tailwindcss";
 
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("src/assets/fonts/DMSans.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --color-bg-shell: #0f0e0d;
-  --color-bg-surface: #141312;
-  --color-bg-raised: #1a1814;
-  --color-border: rgba(255, 255, 255, 0.06);
+  --color-shell: #0f0e0d;
+  --color-surface: #48426D;
+  --color-raised: #312C51;
+  --color-border: #12101d50;
+ 
+  --color-tpurp: #a89aff;
+  --color-tprimary: #a65f00;
+  --color-tsecondary: #ff9c70;
+  --color-tsecondaryl: #c68618;
+  --color-tmuted: #5f559d;
 
-  --color-text-primary: #d4d1ca;
-  --color-text-secondary: #6a6763;
-  --color-text-muted: #3a3835;
-
+  --color-byellow: #a16207;
   --color-accent-green: #4aad6a;
   --color-accent-blue: #5a8ad4;
   --color-accent-amber: #c4883a;
   --color-accent-purple: #9a6ac8;
   
   --color-danger: #E5534B;
+
 }
 
 :root {
   /* CSS Variables for use in styles */
-  --bg-shell: #0f0e0d;
-  --bg-surface: #141312;
-  --bg-raised: #1a1814;
-  --border: rgba(255, 255, 255, 0.06);
+  --shell: #0f0e0d;
+  --surface: #48426D;
+  --raised: #312C51;
+  --border: #12101d50;
 
-  --text-primary: #d4d1ca;
-  --text-secondary: #6a6763;
-  --text-muted: #3a3835;
+  --tpurp: #a89aff;
+  --tprimary: #a65f00;
+  --tsecondary: #ff9c70;
+  --tsecondaryl: #c68618;
+  --tmuted: #5f559d;
 
   --accent-green: #4aad6a;
   --accent-blue: #5a8ad4;
@@ -48,7 +63,7 @@ body,
   overflow: hidden;
   margin: 0;
   padding: 0;
-  font-family: system-ui, 'Segoe UI', sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-size: 13px;
   line-height: 1.65;
 }

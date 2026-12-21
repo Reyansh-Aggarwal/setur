@@ -376,7 +376,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             let open_item =
-                MenuItem::with_id(app, "open", "Open Setur", true, None::<&str>).unwrap();
+                MenuItem::with_id(app, "open", "Manage Setur", true, None::<&str>).unwrap();
             let quit_item = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>).unwrap();
             let tray_menu = Menu::with_items(app, &[&open_item, &quit_item]).unwrap();
 
